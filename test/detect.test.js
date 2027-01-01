@@ -52,3 +52,22 @@ test('finds local phone numbers in other phone column names', () => {
   assert.equal(kind('contact', '98765 43210'), null);
   assert.equal(kind('fax', 'not a number'), null);
 });
+
+test('recognises additional postal address column names', () => {
+  const address = '5 Invented Street';
+  for (const name of [
+    'home_address', 'billing_address', 'delivery_address', 'residential_address',
+    'permanent_address', 'current_address', 'work_address', 'deliveryAddress',
+    'customer.work_address', 'delivery_address_line_1',
+  ]) {
+    assert.equal(kind(name, address), 'address', name);
+  }
+  for (const name of ['email_address', 'ip_address', 'mac_address', 'wallet_address', 'delivery_address_type']) {
+    assert.notEqual(kind(name, address), 'address', name);
+  }
+  assert.equal(kind('email_address', EMAIL), 'email');
+  assert.equal(kind('ip_address', '8.8.4.4'), 'ip');
+  assert.equal(kind('delivery_address', null), null);
+  assert.equal(kind('delivery_address', 'Invented'), null);
+  assert.equal(kind('住宅_address', address), null);
+});

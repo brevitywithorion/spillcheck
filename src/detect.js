@@ -64,7 +64,7 @@ const RULES = [
   { kind: 'phone', label: 'phone numbers', severity: 'high', value: (v) => v.startsWith('+') && isPhone(v) && digits(v).length >= 9, byValue: true },
   { kind: 'government-id', label: 'government ID numbers', severity: 'high', column: /(^|_)(ssn|social_security(_number)?|passport(_?(no|num|number))?|national_id|aadhaar|tax_id|driving_licen[cs]e|qid)$/, value: (v) => /\d{4}/.test(v) },
   { kind: 'birth-date', label: 'dates of birth', severity: 'high', column: /(^|_)(dob|birth_?da(te|y)|date_of_birth)$/, value: (v) => /\d/.test(v) },
-  { kind: 'address', label: 'home or postal addresses', severity: 'high', column: /^((home|street|postal|mailing|billing|shipping|customer|user)_)?address(_?(line)?_?\d)?$|^street$/, value: (v) => isText(v) && /\s/.test(v) },
+  { kind: 'address', label: 'home or postal addresses', severity: 'high', column: /^((home|street|postal|mailing|billing|shipping|customer|user|delivery|residential|permanent|current|work)_)?address(_?(line)?_?\d)?$|^street$/, value: (v) => isText(v) && /\s/.test(v) },
   { kind: 'health', label: 'health details', severity: 'high', column: /(^|_)(diagnosis|medical_(history|condition|notes)|blood_type|allergies|medication)$/, value: (v) => /\p{L}/u.test(v) },
   { kind: 'name', label: "people's names", severity: 'medium', column: /^((first|last|full|middle|given|family|legal|real|maiden|customer|employee|student|patient|contact|client|player|guest|parent|rp)_?name|surname)$/, value: isText },
   { kind: 'ip', label: 'public IP addresses', severity: 'medium', column: /(^|_)ip(_?addr(ess)?|v4|v6)?$/, value: isPublicIp },
